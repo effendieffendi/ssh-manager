@@ -1,0 +1,14 @@
+SSH Manager 1.0.0  |  Windows x64  |  MIT © 2026 effendi
+
+1. Zainstaluj Bitvise SSH Client z https://bitvise.com/ssh-client-download
+2. Rozpakuj całą paczkę do osobnego, prywatnego katalogu z prawem zapisu.
+3. Uruchom SSH-Manager.exe i wybierz „Wczytaj profil” lub „Dodaj urządzenie”.
+4. Enter otwiera terminal. SFTP otwiera transfer plików. Ctrl+F wyszukuje.
+5. Przy pierwszym połączeniu zweryfikuj odcisk klucza serwera.
+
+Listę Urzadzenia.xml i jej kopię .bak zachowaj prywatnie. Przy aktualizacji
+zamknij program, zrób kopię listy i zachowaj ścieżki do profili Bitvise.
+
+Pełną instrukcję znajdziesz w docs\obsluga.md, opis kluczy w docs\pageant.md.
+Oba pliki można otworzyć w Notatniku. Opcjonalny skrypt tworzący skrót
+Pageanta nie uruchamia się sam. Program nie jest podpisany cyfrowo.

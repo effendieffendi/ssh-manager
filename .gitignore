@@ -1,0 +1,35 @@
+# Local inventory, Bitvise profiles and SSH material
+[Uu]rzadzenia.xml*
+[Pp]rofile/
+.ssh/
+*.tlp
+*.bscp
+*.ppk
+*.pem
+*.key
+*.pub
+*.pfx
+*.p12
+id_*
+known_hosts*
+authorized_keys*
+*.lnk
+.env
+.env.*
+
+# Generated files
+/bin/
+/dist/
+/obj/
+*.exe
+*.dll
+*.pdb
+*.zip
+*.log
+*.tmp
+*.bak
+*.user
+.vs/
+.vscode/
+Thumbs.db
+Desktop.ini

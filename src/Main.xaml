@@ -1,0 +1,141 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="SSH Manager" Width="1040" Height="636" MinWidth="896" MinHeight="480" WindowStartupLocation="CenterScreen" Background="#F4F7FA" FontFamily="Segoe UI" Foreground="#162C44" FontSize="14" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+  <Grid>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="202" />
+      <ColumnDefinition />
+    </Grid.ColumnDefinitions>
+    <Border Background="#12283F" Padding="14,28,14,18">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Top">
+          <StackPanel Orientation="Horizontal" Margin="8,0,0,34">
+            <Border Width="34" Height="34" CornerRadius="8" Background="#44D9B6">
+              <Path Data="M 0,0 L 7,7 L 0,14 M 10,14 L 18,14" Stroke="#102A41" StrokeThickness="2.6" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" VerticalAlignment="Center" HorizontalAlignment="Center" />
+            </Border>
+            <TextBlock Text="SSH Manager" FontSize="18" FontWeight="SemiBold" Foreground="White" VerticalAlignment="Center" Margin="10,0,0,0" />
+          </StackPanel>
+          <StackPanel x:Name="Filters" />
+          <Border Height="1" Background="#30485C" Margin="8,20,8,20" />
+          <TextBlock Text="GRUPY" Foreground="#94AABE" Margin="12,0,0,10" FontSize="11" FontWeight="Bold" />
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Bottom">
+          <Button x:Name="Help" Content="Jak zapisać login?" HorizontalContentAlignment="Left" Background="Transparent" Foreground="#DBE9F2" BorderBrush="Transparent" Margin="0,6" />
+          <Button x:Name="Tray" Content="Ukryj obok zegara" Background="#203D56" Foreground="#E3EEF6" BorderBrush="#335169" FontSize="13" />
+          <TextBlock x:Name="Client" Foreground="#A5BACC" FontSize="12" Margin="10,16,0,0" />
+        </StackPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <StackPanel x:Name="Groups" />
+        </ScrollViewer>
+      </DockPanel>
+    </Border>
+    <Grid Grid.Column="1" Margin="26,24,26,16">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+          <Button x:Name="Import" Content="Wczytaj profil" Margin="0,0,9,0" ToolTip="Wybierz zaufane pliki .tlp lub .bscp" />
+          <Button x:Name="Add" Content="＋  Dodaj urządzenie" Style="{DynamicResource primary}" />
+        </StackPanel>
+        <TextBlock x:Name="TitleText" Text="Urządzenia" FontWeight="SemiBold" FontSize="26" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+      </DockPanel>
+      <DockPanel Grid.Row="1" Margin="0,23,0,16">
+        <Button x:Name="Probe" Content="Sprawdź porty" DockPanel.Dock="Right" Margin="10,0,0,0" ToolTip="Sprawdź dostęp TCP do portu każdego widocznego urządzenia (F5). Bez logowania." />
+        <Button x:Name="Reload" Content="" FontSize="16" FontFamily="Segoe MDL2 Assets" DockPanel.Dock="Right" Margin="10,0,0,0" ToolTip="Odśwież profile z Dokumentów i folderu SSH" />
+        <Border Background="White" BorderBrush="#CBD6DE" BorderThickness="1" CornerRadius="6">
+          <DockPanel>
+            <TextBlock FontFamily="Segoe MDL2 Assets" Text="" Margin="13,0,6,0" VerticalAlignment="Center" Foreground="#526B82" />
+            <Button x:Name="Clear" DockPanel.Dock="Right" Content="×" FontSize="18" Padding="10,0" BorderBrush="Transparent" Visibility="Hidden" ToolTip="Wyczyść" />
+            <Grid>
+              <TextBlock x:Name="Hint" Text="Szukaj nazwy, adresu lub grupy" Foreground="#708298" Margin="8,0" VerticalAlignment="Center" IsHitTestVisible="False" />
+              <TextBox x:Name="Search" Background="Transparent" BorderThickness="0" ToolTip="Ctrl + F" />
+            </Grid>
+          </DockPanel>
+        </Border>
+      </DockPanel>
+      <Border Grid.Row="2" Background="White" BorderThickness="1" BorderBrush="#D9E3EA" CornerRadius="9">
+        <DockPanel>
+          <Border DockPanel.Dock="Top" Background="#EBF1F6" CornerRadius="8,8,0,0" Padding="18,12,16,12">
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.25*" />
+                <ColumnDefinition Width="1.05*" />
+                <ColumnDefinition Width="126" />
+                <ColumnDefinition Width="175" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Style="{DynamicResource head}" Text="URZĄDZENIE" />
+              <TextBlock Style="{DynamicResource head}" Grid.Column="1" Text="ADRES I PORT" />
+              <TextBlock Style="{DynamicResource head}" Grid.Column="2" Text="PORT TCP" />
+              <TextBlock Style="{DynamicResource head}" Grid.Column="3" Text="POŁĄCZENIE" />
+            </Grid>
+          </Border>
+          <Border DockPanel.Dock="Bottom" Background="#FAFBFD" BorderThickness="0,1,0,0" BorderBrush="#E3EAF1" CornerRadius="0,0,8,8" Padding="17,10">
+            <DockPanel>
+              <TextBlock x:Name="Count" Foreground="#425C74" FontWeight="SemiBold" FontSize="12" />
+              <TextBlock HorizontalAlignment="Right" Text="Dwuklik lub Enter otwiera terminal SSH" Foreground="#60758A" FontSize="12" />
+            </DockPanel>
+          </Border>
+          <Grid>
+            <ListBox x:Name="List" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto" HorizontalContentAlignment="Stretch">
+              <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem">
+                  <Setter Property="Template">
+                    <Setter.Value>
+                      <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="Row" Background="White" BorderBrush="#E6EDF2" BorderThickness="0,0,0,1" Padding="17,0,15,0" Height="64">
+                          <ContentPresenter />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                          <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Row" Property="Background" Value="#F6FAFC" />
+                          </Trigger>
+                          <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="Row" Property="Background" Value="#E9F8F5" />
+                            <Setter TargetName="Row" Property="BorderBrush" Value="#99DCD0" />
+                          </Trigger>
+                        </ControlTemplate.Triggers>
+                      </ControlTemplate>
+                    </Setter.Value>
+                  </Setter>
+                </Style>
+              </ListBox.ItemContainerStyle>
+              <ListBox.ItemTemplate>
+                <DataTemplate>
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="1.25*" />
+                      <ColumnDefinition Width="1.05*" />
+                      <ColumnDefinition Width="126" />
+                      <ColumnDefinition Width="175" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel VerticalAlignment="Center" Margin="0,0,10,0">
+                      <TextBlock Text="{Binding DisplayName}" ToolTip="{Binding DisplayName}" FontSize="15" FontWeight="SemiBold" Foreground="#172F47" TextTrimming="CharacterEllipsis" />
+                      <TextBlock Text="{Binding GroupName}" Foreground="#61788D" FontSize="12" TextTrimming="CharacterEllipsis" Margin="0,3,0,0" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,6,0">
+                      <TextBlock Text="{Binding Endpoint}" ToolTip="{Binding Endpoint}" TextTrimming="CharacterEllipsis" FontFamily="Consolas" FontSize="14" Foreground="#243D56" />
+                      <TextBlock Text="{Binding Method}" ToolTip="{Binding FilePath}" TextTrimming="CharacterEllipsis" FontSize="12" Margin="0,4,0,0" Foreground="#60768C" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                      <Ellipse Width="8" Height="8" Fill="{Binding Dot}" Margin="0,1,7,0" />
+                      <TextBlock FontSize="13" Text="{Binding Status}" Foreground="{Binding Ink}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center">
+                      <Button Tag="SSH" Content="SSH" Width="60" Padding="6,6" Style="{DynamicResource primary}" ToolTip="Otwórz terminal" />
+                      <Button Tag="SFTP" Content="SFTP" Width="62" Margin="7,0,6,0" Padding="6,6" ToolTip="Otwórz transfer plików" />
+                      <Button Tag="Menu" Content="" FontFamily="Segoe MDL2 Assets" BorderBrush="Transparent" Background="Transparent" Padding="8,7" ToolTip="Edytuj, skonfiguruj profil lub usuń z listy" />
+                    </StackPanel>
+                  </Grid>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+            <TextBlock x:Name="Empty" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#546D81" FontSize="15" Visibility="Collapsed" />
+          </Grid>
+        </DockPanel>
+      </Border>
+      <TextBlock x:Name="Info" Grid.Row="3" Margin="2,14,0,0" Foreground="#506981" FontSize="13" TextTrimming="CharacterEllipsis" />
+    </Grid>
+  </Grid>
+</Window>
